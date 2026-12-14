@@ -224,7 +224,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
 
   return {
     tool: {
-      name: "slopscan",
+      name: "slopvet",
       version: TOOL_VERSION,
     },
     rootDir,

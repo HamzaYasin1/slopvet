@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/HamzaYasin1/slopscan/main/assets/logo.png" alt="slopscan" width="420" />
+  <img src="https://raw.githubusercontent.com/HamzaYasin1/slopvet/main/assets/logo.png" alt="slopvet" width="420" />
 </p>
 
 <p align="center">
@@ -7,28 +7,28 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@hamzayasin/slopscan"><img src="https://img.shields.io/npm/v/%40hamzayasin%2Fslopscan?color=cb3837&logo=npm" alt="npm version" /></a>
-  <a href="https://github.com/HamzaYasin1/slopscan/actions/workflows/ci.yml"><img src="https://github.com/HamzaYasin1/slopscan/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://www.npmjs.com/package/@hamzayasin/slopscan?activeTab=dependencies"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" /></a>
+  <a href="https://www.npmjs.com/package/slopvet"><img src="https://img.shields.io/npm/v/slopvet?color=cb3837&logo=npm" alt="npm version" /></a>
+  <a href="https://github.com/HamzaYasin1/slopvet/actions/workflows/ci.yml"><img src="https://github.com/HamzaYasin1/slopvet/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/slopvet?activeTab=dependencies"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white" alt="Node >=18.17" /></a>
-  <a href="https://github.com/HamzaYasin1/slopscan/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="https://github.com/HamzaYasin1/slopvet/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
 ```bash
 # Try the self-contained demo in 2 seconds (zero setup):
-npx @hamzayasin/slopscan demo
+npx slopvet demo
 
 # Or scan your current repo right now:
-npx @hamzayasin/slopscan .
+npx slopvet .
 ```
 
-![slopscan demo](https://raw.githubusercontent.com/HamzaYasin1/slopscan/main/assets/demo.gif)
+![slopvet demo](https://raw.githubusercontent.com/HamzaYasin1/slopvet/main/assets/demo.gif)
 
-*10-second demo scanning a simulated AI-generated repository ([HD MP4](https://github.com/HamzaYasin1/slopscan/blob/main/assets/demo.mp4)).*
+*10-second demo scanning a simulated AI-generated repository ([HD MP4](https://github.com/HamzaYasin1/slopvet/blob/main/assets/demo.mp4)).*
 
 ---
 
-## Why `slopscan`?
+## Why `slopvet`?
 
 AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) introduced three brand-new supply-chain attack surfaces that traditional linters and `npm audit` completely miss:
 
@@ -53,7 +53,7 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 
 ### How does it compare?
 
-| Capability | `npm audit` / Dependabot | Static Linters (ESLint) | `slopscan` |
+| Capability | `npm audit` / Dependabot | Static Linters (ESLint) | `slopvet` |
 | :--- | :---: | :---: | :---: |
 | Detects **unregistered / hallucinated** packages | No | No | **Yes (npm & PyPI)** |
 | Flags **brand-new / low-download** slopsquats | No | No | **Yes** |
@@ -77,20 +77,20 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 ### 1. Try the Built-in Demo (Zero Setup)
 
 ```bash
-npx @hamzayasin/slopscan demo
+npx slopvet demo
 ```
 
-Or install globally so `slopscan` is available directly:
+Or install globally so `slopvet` is available directly:
 
 ```bash
-npm install -g @hamzayasin/slopscan
-slopscan .
+npm install -g slopvet
+slopvet .
 ```
 
 ### 2. Scan Your Repository (Live npm + PyPI + AI Rules + MCP)
 
 ```bash
-npx @hamzayasin/slopscan .
+npx slopvet .
 ```
 
 ### 3. Fast Offline Scan (Pre-commit / Air-gapped)
@@ -98,21 +98,21 @@ npx @hamzayasin/slopscan .
 Skips live registry lookups and runs AI-config, MCP, lifecycle-script, and Damerau-Levenshtein typosquatting checks in milliseconds:
 
 ```bash
-npx @hamzayasin/slopscan . --offline
+npx slopvet . --offline
 ```
 
 ### 4. Generate Markdown or SARIF Reports (CI / GitHub Code Scanning)
 
 ```bash
-npx @hamzayasin/slopscan . --format sarif --output slopscan.sarif --fail-on high
-npx @hamzayasin/slopscan . --format markdown --output slopscan-report.md
+npx slopvet . --format sarif --output slopvet.sarif --fail-on high
+npx slopvet . --format markdown --output slopvet-report.md
 ```
 
 ### CLI Options
 
 | Flag | Description | Default |
 | :--- | :--- | :--- |
-| `[dir]` | Directory to scan (`slopscan [dir]` or `slopscan scan [dir]`) | Current working directory |
+| `[dir]` | Directory to scan (`slopvet [dir]` or `slopvet scan [dir]`) | Current working directory |
 | `--offline` | Skip live npm/PyPI registry lookups | `false` |
 | `--min-age-days <n>` | Flag packages published fewer than `<n>` days ago | `30` |
 | `--min-downloads <n>` | Flag low-trust npm packages below `<n>` weekly downloads | `50` |
@@ -133,4 +133,4 @@ npx @hamzayasin/slopscan . --format markdown --output slopscan-report.md
 
 ## Security & Responsible Use
 
-Report security issues in `slopscan` via GitHub Private Vulnerability Reporting. See [SECURITY.md](https://github.com/HamzaYasin1/slopscan/blob/main/SECURITY.md).
+Report security issues in `slopvet` via GitHub Private Vulnerability Reporting. See [SECURITY.md](https://github.com/HamzaYasin1/slopvet/blob/main/SECURITY.md).

@@ -35,7 +35,7 @@ export function formatSarifReport(report: ScanReport): string {
           driver: {
             name: report.tool.name,
             version: report.tool.version,
-            informationUri: "https://github.com/HamzaYasin1/slopscan",
+            informationUri: "https://github.com/HamzaYasin1/slopvet",
             rules: Array.from(rulesMap.values()),
           },
         },

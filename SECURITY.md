@@ -1,7 +1,7 @@
 # Security Policy
 
 ## Reporting a Vulnerability
-If you discover a security vulnerability in `slopscan` (such as bypasses in hidden-character detection, parser crashes, or credential leaks in reports):
+If you discover a security vulnerability in `slopvet` (such as bypasses in hidden-character detection, parser crashes, or credential leaks in reports):
 
 1. Do **not** open a public GitHub issue with exploit details.
 2. Report it privately using GitHub Private Vulnerability Reporting (Security Advisories) on the repository.

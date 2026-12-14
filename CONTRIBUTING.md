@@ -1,4 +1,4 @@
-# Contributing to slopscan
+# Contributing to slopvet
 
 Contributions are welcome! Whether it's a new AI-config parser, better slopsquatting heuristics, or a new ecosystem check (Go, Cargo, RubyGems), please keep the runtime strictly zero-dependency.
 

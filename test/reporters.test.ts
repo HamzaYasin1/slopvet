@@ -8,7 +8,7 @@ import { formatSarifReport } from "../src/reporters/sarif.js";
 
 function makeSampleReport(): ScanReport {
   return {
-    tool: { name: "slopscan", version: "0.1.0" },
+    tool: { name: "slopvet", version: "0.1.0" },
     rootDir: "/tmp/sample",
     startedAt: "2026-12-14T00:00:00.000Z",
     finishedAt: "2026-12-14T00:00:00.050Z",
@@ -61,7 +61,7 @@ test("reporters output valid console, json, escaped markdown, and SARIF 2.1.0", 
   assert.equal(sarifOut.version, "2.1.0");
   assert.equal(
     sarifOut.runs[0].tool.driver.informationUri,
-    "https://github.com/HamzaYasin1/slopscan"
+    "https://github.com/HamzaYasin1/slopvet"
   );
   assert.equal(sarifOut.runs[0].tool.driver.rules.length, 2);
   assert.equal(sarifOut.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, ".cursorrules");

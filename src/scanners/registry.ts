@@ -8,7 +8,7 @@ async function fetchJsonWithTimeout(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      headers: { Accept: "application/json", "User-Agent": "slopscan/0.1.0" },
+      headers: { Accept: "application/json", "User-Agent": "slopvet/0.1.0" },
       signal: controller.signal,
     });
     if (!res.ok) {

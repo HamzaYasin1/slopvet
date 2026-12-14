@@ -22,12 +22,12 @@ const SEVERITY_RANK: Record<Severity | "none", number> = {
 };
 
 function printHelp(): void {
-  console.log(`slopscan — Slopsquatting, AI-Config & MCP Security Linter
+  console.log(`slopvet — Slopsquatting, AI-Config & MCP Security Linter
 
 Usage:
-  slopscan demo
-  slopscan [dir] [options]
-  slopscan scan [dir] [options]
+  slopvet demo
+  slopvet [dir] [options]
+  slopvet scan [dir] [options]
 
 Commands:
   demo                         Scan a temporary sample repo with poisoned AI rules & slopsquatted deps
@@ -88,7 +88,7 @@ function shouldFail(
 }
 
 async function runDemo(): Promise<void> {
-  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopscan-demo-"));
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopvet-demo-"));
   try {
     await mkdir(path.join(tmpDir, ".cursor"), { recursive: true });
 

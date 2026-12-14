@@ -31,7 +31,7 @@ async function runCli(args: string[]): Promise<{ code: number; stdout: string; s
 test("CLI --help exits 0 and prints usage", async () => {
   const res = await runCli(["--help"]);
   assert.equal(res.code, 0);
-  assert.ok(res.stdout.includes("slopscan demo"));
+  assert.ok(res.stdout.includes("slopvet demo"));
   assert.ok(res.stdout.includes("--offline"));
 });
 

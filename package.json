@@ -1,5 +1,5 @@
 {
-  "name": "@hamzayasin/slopscan",
+  "name": "slopvet",
   "version": "0.1.0",
   "description": "Zero-dependency security linter for slopsquatted packages, poisoned .cursorrules/CLAUDE.md files, and dangerous MCP server configs.",
   "keywords": [
@@ -20,11 +20,11 @@
   "author": "Hamza Yasin <https://github.com/HamzaYasin1>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/HamzaYasin1/slopscan.git"
+    "url": "https://github.com/HamzaYasin1/slopvet.git"
   },
-  "homepage": "https://github.com/HamzaYasin1/slopscan#readme",
+  "homepage": "https://github.com/HamzaYasin1/slopvet#readme",
   "bugs": {
-    "url": "https://github.com/HamzaYasin1/slopscan/issues"
+    "url": "https://github.com/HamzaYasin1/slopvet/issues"
   },
   "type": "module",
   "engines": {
@@ -33,7 +33,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "slopscan": "./dist/cli.js"
+    "slopvet": "./dist/cli.js"
   },
   "files": [
     "dist",

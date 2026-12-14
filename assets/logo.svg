@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="slopscan logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="slopvet logo">
   <rect width="1200" height="360" fill="#000000"/>
   <g transform="translate(170, 24) scale(0.61)">
     <path d="M 104 192 L 104 128 C 104 114.7 114.7 104 128 104 L 192 104" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
@@ -9,7 +9,7 @@
     <rect x="172" y="310" width="112" height="26" rx="6" fill="#FFFFFF"/>
     <rect x="132" y="242" width="248" height="28" rx="14" fill="#FFFFFF"/>
   </g>
-  <text x="466" y="232" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="148" letter-spacing="-4">
-    <tspan font-weight="800">slop</tspan><tspan font-weight="300">scan</tspan>
+  <text x="486" y="232" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="148" letter-spacing="-4">
+    <tspan font-weight="800">slop</tspan><tspan font-weight="300">vet</tspan>
   </text>
 </svg>

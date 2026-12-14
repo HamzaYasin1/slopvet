@@ -7,7 +7,7 @@ import { runScan } from "../src/scanners/orchestrator.js";
 import type { DependencyRef, RegistryCheckResult } from "../src/types.js";
 
 test("runScan detects hallucinated (SLOP-001), new/low-trust (SLOP-003), typosquat (SLOP-002), and poisoned configs", async () => {
-  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopscan-test-"));
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopvet-test-"));
   try {
     await mkdir(path.join(tmpDir, ".cursor"), { recursive: true });
     await writeFile(
@@ -80,7 +80,7 @@ test("runScan detects hallucinated (SLOP-001), new/low-trust (SLOP-003), typosqu
 });
 
 test("runScan passes clean repository in offline mode with 0 findings", async () => {
-  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopscan-clean-"));
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "slopvet-clean-"));
   try {
     await writeFile(path.join(tmpDir, "CLAUDE.md"), "# Guidelines\nWrite clear tests.\n", "utf8");
     await writeFile(

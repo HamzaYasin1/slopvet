@@ -13,7 +13,7 @@ function escapeMdCode(value: string): string {
 export function formatMarkdownReport(report: ScanReport): string {
   const lines: string[] = [];
 
-  lines.push("# slopscan Security Report");
+  lines.push("# slopvet Security Report");
   lines.push("");
   lines.push(
     `- **Files Scanned:** ${report.filesScanned.aiConfigs} AI rule(s), ${report.filesScanned.mcpConfigs} MCP config(s), ${report.filesScanned.manifests} manifest(s)`
