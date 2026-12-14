@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Catch slopsquatted npm/PyPI packages, poisoned <code>.cursorrules</code> / <code>CLAUDE.md</code> files, and dangerous MCP server configs in 2 seconds.</strong>
+  <strong>Catch slopsquatted npm/PyPI packages, poisoned <code>.cursorrules</code> / <code>CLAUDE.md</code> files, dangerous MCP configs, and VS Code <code>folderOpen</code> / fake-font backdoors in 2 seconds.</strong>
 </p>
 
 <p align="center">
@@ -100,7 +100,7 @@ npx slopvet .
 
 ### 3. Fast Offline Scan (Pre-commit / Air-gapped)
 
-Skips live registry lookups and runs AI-config, MCP, lifecycle-script, and Damerau-Levenshtein typosquatting checks in milliseconds:
+Skips live registry lookups and runs AI-config, MCP, `.vscode` `folderOpen`, fake-font magic-byte, off-screen whitespace, obfuscated-config, lifecycle-script, and Damerau-Levenshtein typosquatting checks in milliseconds:
 
 ```bash
 npx slopvet . --offline
