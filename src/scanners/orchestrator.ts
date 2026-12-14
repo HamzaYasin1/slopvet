@@ -14,6 +14,11 @@ import {
   parsePackageJsonFile,
   parseRequirementsTxtFile,
 } from "./dependencies.js";
+import {
+  scanFontFile,
+  scanProjectConfigFile,
+  scanVscodeFile,
+} from "./ide-supply-chain.js";
 import { scanMcpConfigFile } from "./mcp-config.js";
 import { defaultRegistryFetcher } from "./registry.js";
 import { discoverFiles } from "./walker.js";
@@ -91,6 +96,20 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     const { findings: mcpFindings, extractedDeps } = await scanMcpConfigFile(absPath, rel);
     findings.push(...mcpFindings);
     allDeps.push(...extractedDeps);
+  }
+
+  // 2b. Scan VS Code / Cursor workspace files, fake fonts, and project config files
+  for (const absPath of discovered.vscodeFiles) {
+    const rel = toRelPosix(rootDir, absPath);
+    findings.push(...(await scanVscodeFile(absPath, rel)));
+  }
+  for (const absPath of discovered.fontFiles) {
+    const rel = toRelPosix(rootDir, absPath);
+    findings.push(...(await scanFontFile(absPath, rel)));
+  }
+  for (const absPath of discovered.projectConfigs) {
+    const rel = toRelPosix(rootDir, absPath);
+    findings.push(...(await scanProjectConfigFile(absPath, rel)));
   }
 
   // 3. Parse package.json files (+ lifecycle scripts)
@@ -235,6 +254,10 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     filesScanned: {
       aiConfigs: discovered.aiConfigs.length,
       mcpConfigs: discovered.mcpConfigs.length,
+      ideAndConfigs:
+        discovered.vscodeFiles.length +
+        discovered.fontFiles.length +
+        discovered.projectConfigs.length,
       manifests: discovered.packageJsons.length + discovered.requirementsTxts.length,
     },
     packagesChecked: uniqueKeys.length,

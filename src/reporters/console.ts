@@ -19,7 +19,7 @@ export function formatConsoleReport(report: ScanReport): string {
     `${COLORS.bold}slopvet v${report.tool.version}${COLORS.reset} — Slopsquatting, AI-Config & MCP Security Linter`
   );
   lines.push(
-    `${COLORS.dim}Scanned ${report.filesScanned.aiConfigs} AI rule(s), ${report.filesScanned.mcpConfigs} MCP config(s), ${report.filesScanned.manifests} manifest(s), ${report.packagesChecked} package(s) in ${report.durationMs}ms${report.offline ? " (offline)" : ""}${COLORS.reset}`
+    `${COLORS.dim}Scanned ${report.filesScanned.aiConfigs} AI rule(s), ${report.filesScanned.mcpConfigs} MCP config(s), ${report.filesScanned.ideAndConfigs} IDE/config/asset(s), ${report.filesScanned.manifests} manifest(s), ${report.packagesChecked} package(s) in ${report.durationMs}ms${report.offline ? " (offline)" : ""}${COLORS.reset}`
   );
   if (report.registryErrors > 0) {
     lines.push(

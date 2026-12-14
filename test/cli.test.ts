@@ -42,8 +42,12 @@ test("CLI demo runs self-contained scan and exits 0", async () => {
   assert.ok(res.stdout.includes("SLOP-002"));
   assert.ok(res.stdout.includes("SLOP-003"));
   assert.ok(res.stdout.includes("SLOP-101"));
+  assert.ok(res.stdout.includes("SLOP-104"));
   assert.ok(res.stdout.includes("SLOP-201"));
+  assert.ok(res.stdout.includes("SLOP-204"));
   assert.ok(res.stdout.includes("SLOP-301"));
+  assert.ok(res.stdout.includes("SLOP-302"));
+  assert.ok(res.stdout.includes("SLOP-303"));
 });
 
 test("CLI rejects invalid flags with exit code 2", async () => {

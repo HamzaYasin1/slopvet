@@ -11,9 +11,13 @@ export type FindingCategory =
   | "INVISIBLE_UNICODE_INJECTION"
   | "PROMPT_INJECTION_DIRECTIVE"
   | "EXFILTRATION_OR_EXEC_IN_RULES"
+  | "WHITESPACE_PADDED_PAYLOAD"
   | "DANGEROUS_MCP_CONFIG"
   | "UNPINNED_MCP_PACKAGE"
-  | "SUSPICIOUS_LIFECYCLE_SCRIPT";
+  | "VSCODE_AUTORUN_OR_PAYLOAD"
+  | "SUSPICIOUS_LIFECYCLE_SCRIPT"
+  | "FAKE_FONT_PAYLOAD"
+  | "OBFUSCATED_CONFIG_LOADER";
 
 export interface Finding {
   ruleId: string;
@@ -71,6 +75,7 @@ export interface ScanReport {
   filesScanned: {
     aiConfigs: number;
     mcpConfigs: number;
+    ideAndConfigs: number;
     manifests: number;
   };
   packagesChecked: number;

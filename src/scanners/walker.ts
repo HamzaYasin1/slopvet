@@ -38,9 +38,17 @@ const MCP_CONFIG_BASENAMES = new Set([
   "claude_desktop_config.json",
 ]);
 
+const FONT_EXTS = new Set([".woff", ".woff2", ".ttf", ".otf"]);
+
+const PROJECT_CONFIG_PATTERN =
+  /^(?:postcss|next|vite|tailwind|webpack|eslint|babel|rollup|jest|vitest|prettier|svelte|nuxt|astro)\.config\.(?:js|mjs|cjs|ts|mts|cts)$/i;
+
 export interface DiscoveredFiles {
   aiConfigs: string[];
   mcpConfigs: string[];
+  vscodeFiles: string[];
+  fontFiles: string[];
+  projectConfigs: string[];
   packageJsons: string[];
   requirementsTxts: string[];
 }
@@ -75,13 +83,17 @@ function isMcpConfigFile(relPosix: string, baseLower: string): boolean {
     return true;
   }
   if (
-    (relPosix.endsWith(".cursor/mcp.json") ||
-      relPosix.endsWith(".vscode/mcp.json") ||
-      relPosix.endsWith(".claude/mcp.json"))
+    relPosix.endsWith(".cursor/mcp.json") ||
+    relPosix.endsWith(".vscode/mcp.json") ||
+    relPosix.endsWith(".claude/mcp.json")
   ) {
     return true;
   }
   return false;
+}
+
+function isVscodeFile(relPosix: string): boolean {
+  return relPosix.startsWith(".vscode/") || relPosix.includes("/.vscode/");
 }
 
 export async function discoverFiles(
@@ -96,6 +108,9 @@ export async function discoverFiles(
   const out: DiscoveredFiles = {
     aiConfigs: [],
     mcpConfigs: [],
+    vscodeFiles: [],
+    fontFiles: [],
+    projectConfigs: [],
     packageJsons: [],
     requirementsTxts: [],
   };
@@ -123,11 +138,20 @@ export async function discoverFiles(
       const rel = path.relative(rootDir, fullPath);
       const relPosix = rel.split(path.sep).join("/").toLowerCase();
       const baseLower = entry.name.toLowerCase();
+      const extLower = path.extname(baseLower);
 
       if (isMcpConfigFile(relPosix, baseLower)) {
         out.mcpConfigs.push(fullPath);
+      } else if (isVscodeFile(relPosix)) {
+        out.vscodeFiles.push(fullPath);
       } else if (isAiConfigFile(relPosix, baseLower)) {
         out.aiConfigs.push(fullPath);
+      }
+
+      if (FONT_EXTS.has(extLower)) {
+        out.fontFiles.push(fullPath);
+      } else if (PROJECT_CONFIG_PATTERN.test(baseLower)) {
+        out.projectConfigs.push(fullPath);
       }
 
       if (baseLower === "package.json") {
@@ -146,6 +170,9 @@ export async function discoverFiles(
 
   out.aiConfigs.sort();
   out.mcpConfigs.sort();
+  out.vscodeFiles.sort();
+  out.fontFiles.sort();
+  out.projectConfigs.sort();
   out.packageJsons.sort();
   out.requirementsTxts.sort();
   return out;

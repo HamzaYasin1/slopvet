@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { Finding } from "../types.js";
+import { scanHiddenAndObfuscatedContent } from "./ide-supply-chain.js";
 
 /**
  * Invisible Unicode / Bidirectional override characters commonly used in
@@ -166,6 +167,8 @@ export function scanAiConfigContent(content: string, relFile: string): Finding[]
         "Inspect the file in a hex/Unicode viewer and strip all zero-width, Unicode Tag (U+E0000..U+E007F), and Bidi override characters.",
     });
   }
+
+  findings.push(...scanHiddenAndObfuscatedContent(content, relFile, false));
 
   return findings;
 }

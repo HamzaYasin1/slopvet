@@ -16,7 +16,7 @@ export function formatMarkdownReport(report: ScanReport): string {
   lines.push("# slopvet Security Report");
   lines.push("");
   lines.push(
-    `- **Files Scanned:** ${report.filesScanned.aiConfigs} AI rule(s), ${report.filesScanned.mcpConfigs} MCP config(s), ${report.filesScanned.manifests} manifest(s)`
+    `- **Files Scanned:** ${report.filesScanned.aiConfigs} AI rule(s), ${report.filesScanned.mcpConfigs} MCP config(s), ${report.filesScanned.ideAndConfigs} IDE/config/asset(s), ${report.filesScanned.manifests} manifest(s)`
   );
   lines.push(`- **Packages Checked:** ${report.packagesChecked}${report.offline ? " (offline mode)" : ""}`);
   if (report.registryErrors > 0) {

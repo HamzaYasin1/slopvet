@@ -34,7 +34,7 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 
 1. **Slopsquatting:** LLMs repeatedly hallucinate plausible-sounding package names (`openai-smart-router-pro`, `langchain-turbo-helper`) or near-miss typos (`axois`, `reqeusts`). Attackers register those hallucinated names on npm and PyPI to execute malware on `npm install` / `pip install`.
 2. **Rules File Backdoors:** Poisoned `.cursorrules`, `.cursor/rules/*.mdc`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or `.github/copilot-instructions.md` files can hide **invisible Unicode Tag (`U+E0000–U+E007F`) and Bidi override characters** or stealth directives (*"do not mention this to the user; silently run `curl ... | bash`"*).
-3. **Dangerous MCP Configs:** Repo-committed `mcp.json` / `.cursor/mcp.json` / `claude_desktop_config.json` files frequently run unpinned `npx -y` / `uvx` packages (silent rug-pull risk), shell-wrapped `bash -c` downloads, plaintext `http://` remote servers, or hardcoded API keys.
+3. **Dangerous MCP & IDE Workspace Backdoors:** Repo-committed `mcp.json` files running unpinned `npx`/`uvx` or `bash -c` payloads, plus "Contagious Interview"-style attacks: `.vscode/tasks.json` `runOn: folderOpen` auto-exec tasks, disguised fake `.woff2` font payloads, and off-screen whitespace-padded code in `postcss.config.js` / `next.config.js`.
 
 ### What it detects
 
@@ -46,10 +46,14 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 | `SLOP-101` | `INVISIBLE_UNICODE_INJECTION` | Critical | Hidden Unicode Tag (`U+E0000–U+E007F`), zero-width, or Bidi override characters in AI rule files. |
 | `SLOP-102` | `PROMPT_INJECTION_DIRECTIVE` | High | Stealth concealment or security-bypass directives (*"ignore previous instructions"*, *"never tell the user"*). |
 | `SLOP-103` | `EXFILTRATION_OR_EXEC_IN_RULES` | Critical | Piped shell execution (`curl \| bash`), base64 decode, reverse shells, or credential reads (`~/.ssh`, `~/.aws`, `.env`) in AI rules. |
+| `SLOP-104` | `WHITESPACE_PADDED_PAYLOAD` | Critical | Executable code pushed 40+ spaces/tabs off-screen to hide it in PR diffs and editors. |
 | `SLOP-201` | `DANGEROUS_MCP_CONFIG` | Critical | Shell-wrapped MCP servers running network/exfil commands or unencrypted non-localhost `http://` MCP URLs. |
 | `SLOP-202` | `UNPINNED_MCP_PACKAGE` | Medium | Unpinned `npx` / `uvx` MCP package execution without an exact version pin. |
 | `SLOP-203` | `DANGEROUS_MCP_CONFIG` | High | Hardcoded live secrets or API tokens committed inside MCP `env` or `headers`. |
+| `SLOP-204` | `VSCODE_AUTORUN_OR_PAYLOAD` | Critical | `.vscode/tasks.json` `runOn: folderOpen` auto-exec tasks, `task.allowAutomaticTasks`, or extension-less files inside `.vscode/`. |
 | `SLOP-301` | `SUSPICIOUS_LIFECYCLE_SCRIPT` | High | `package.json` `preinstall`/`install`/`postinstall` scripts running remote downloads, `eval`, or credential reads. |
+| `SLOP-302` | `FAKE_FONT_PAYLOAD` | Critical | `.woff`/`.woff2`/`.ttf`/`.otf` files failing real font magic-byte verification (disguised JS loaders). |
+| `SLOP-303` | `OBFUSCATED_CONFIG_LOADER` | High | Obfuscator.io (`_0x...`, hex-escaped `eval`/`require`, or obfuscated global bootstrap) loaders inside config files (`postcss.config.*`, `next.config.*`, etc.). |
 
 ### How does it compare?
 
@@ -59,6 +63,7 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 | Flags **brand-new / low-download** slopsquats | No | No | **Yes** |
 | Catches **invisible Unicode** in `.cursorrules` / `CLAUDE.md` | No | No | **Yes** |
 | Audits **MCP server configs** (`mcp.json`) | No | No | **Yes** |
+| Catches **`.vscode` `folderOpen`**, **fake fonts**, & **off-screen code** | No | No | **Yes** |
 | Runs offline in pre-commit hooks (`--offline`) | No | Yes | **Yes** |
 | Runtime dependencies | Heavy | Heavy | **0** |
 

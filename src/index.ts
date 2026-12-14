@@ -3,6 +3,14 @@ export { discoverFiles } from "./scanners/walker.js";
 export { scanAiConfigContent, scanAiConfigFile } from "./scanners/ai-config.js";
 export { scanMcpConfigContent, scanMcpConfigFile } from "./scanners/mcp-config.js";
 export {
+  hasValidFontMagicBytes,
+  scanFontFile,
+  scanVscodeContent,
+  scanVscodeFile,
+  scanHiddenAndObfuscatedContent,
+  scanProjectConfigFile,
+} from "./scanners/ide-supply-chain.js";
+export {
   levenshtein,
   findTyposquatMatch,
   parsePackageJsonContent,

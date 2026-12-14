@@ -14,7 +14,7 @@ function makeSampleReport(): ScanReport {
     finishedAt: "2026-12-14T00:00:00.050Z",
     durationMs: 50,
     offline: false,
-    filesScanned: { aiConfigs: 1, mcpConfigs: 1, manifests: 1 },
+    filesScanned: { aiConfigs: 1, mcpConfigs: 1, ideAndConfigs: 2, manifests: 1 },
     packagesChecked: 3,
     registryErrors: 0,
     summary: { critical: 1, high: 1, medium: 0, low: 0, info: 0 },
