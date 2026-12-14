@@ -1,5 +1,5 @@
 {
-  "name": "slopscan",
+  "name": "@hamzayasin/slopscan",
   "version": "0.1.0",
   "description": "Zero-dependency security linter for slopsquatted packages, poisoned .cursorrules/CLAUDE.md files, and dangerous MCP server configs.",
   "keywords": [

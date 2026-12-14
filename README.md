@@ -7,19 +7,19 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/slopscan"><img src="https://img.shields.io/npm/v/slopscan?color=cb3837&logo=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@hamzayasin/slopscan"><img src="https://img.shields.io/npm/v/%40hamzayasin%2Fslopscan?color=cb3837&logo=npm" alt="npm version" /></a>
   <a href="https://github.com/HamzaYasin1/slopscan/actions/workflows/ci.yml"><img src="https://github.com/HamzaYasin1/slopscan/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://www.npmjs.com/package/slopscan?activeTab=dependencies"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" /></a>
+  <a href="https://www.npmjs.com/package/@hamzayasin/slopscan?activeTab=dependencies"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white" alt="Node >=18.17" /></a>
   <a href="https://github.com/HamzaYasin1/slopscan/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
 ```bash
 # Try the self-contained demo in 2 seconds (zero setup):
-npx slopscan demo
+npx @hamzayasin/slopscan demo
 
 # Or scan your current repo right now:
-npx slopscan .
+npx @hamzayasin/slopscan .
 ```
 
 ![slopscan demo](https://raw.githubusercontent.com/HamzaYasin1/slopscan/main/assets/demo.gif)
@@ -77,13 +77,20 @@ AI coding assistants (Cursor, Claude Code, GitHub Copilot, Windsurf, Cline) intr
 ### 1. Try the Built-in Demo (Zero Setup)
 
 ```bash
-npx slopscan demo
+npx @hamzayasin/slopscan demo
+```
+
+Or install globally so `slopscan` is available directly:
+
+```bash
+npm install -g @hamzayasin/slopscan
+slopscan .
 ```
 
 ### 2. Scan Your Repository (Live npm + PyPI + AI Rules + MCP)
 
 ```bash
-npx slopscan .
+npx @hamzayasin/slopscan .
 ```
 
 ### 3. Fast Offline Scan (Pre-commit / Air-gapped)
@@ -91,14 +98,14 @@ npx slopscan .
 Skips live registry lookups and runs AI-config, MCP, lifecycle-script, and Damerau-Levenshtein typosquatting checks in milliseconds:
 
 ```bash
-npx slopscan . --offline
+npx @hamzayasin/slopscan . --offline
 ```
 
 ### 4. Generate Markdown or SARIF Reports (CI / GitHub Code Scanning)
 
 ```bash
-npx slopscan . --format sarif --output slopscan.sarif --fail-on high
-npx slopscan . --format markdown --output slopscan-report.md
+npx @hamzayasin/slopscan . --format sarif --output slopscan.sarif --fail-on high
+npx @hamzayasin/slopscan . --format markdown --output slopscan-report.md
 ```
 
 ### CLI Options
