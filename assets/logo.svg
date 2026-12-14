@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="slopscan logo">
+  <rect width="1200" height="360" fill="#000000"/>
+  <g transform="translate(170, 24) scale(0.61)">
+    <path d="M 104 192 L 104 128 C 104 114.7 114.7 104 128 104 L 192 104" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 320 104 L 384 104 C 397.3 104 408 114.7 408 128 L 408 192" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 408 320 L 408 384 C 408 397.3 397.3 408 384 408 L 320 408" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 192 408 L 128 408 C 114.7 408 104 397.3 104 384 L 104 320" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="172" y="176" width="168" height="26" rx="6" fill="#FFFFFF"/>
+    <rect x="172" y="310" width="112" height="26" rx="6" fill="#FFFFFF"/>
+    <rect x="132" y="242" width="248" height="28" rx="14" fill="#FFFFFF"/>
+  </g>
+  <text x="466" y="232" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="148" letter-spacing="-4">
+    <tspan font-weight="800">slop</tspan><tspan font-weight="300">scan</tspan>
+  </text>
+</svg>
